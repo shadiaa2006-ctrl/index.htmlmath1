@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معمل الرياضيات الافتراضي - الهندسة الفراغية</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- الرأس -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🧮 معمل الرياضيات الافتراضي</h1>
+                <p class="subtitle">الهندسة الفراغية والدوال — الصف الحادي عشر</p>
+            </div>
+        </header>
+
+        <!-- القائمة الجانبية -->
+        <nav class="sidebar">
+            <div class="nav-header">
+                <h2>الأشكال الهندسية</h2>
+            </div>
+            <ul class="shapes-list">
+                <li><button class="shape-btn active" data-shape="cube">المكعب 🟦</button></li>
+                <li><button class="shape-btn" data-shape="sphere">الكرة 🔵</button></li>
+                <li><button class="shape-btn" data-shape="pyramid">الهرم 🔺</button></li>
+                <li><button class="shape-btn" data-shape="cylinder">الأسطوانة 🔷</button></li>
+                <li><button class="shape-btn" data-shape="cone">المخروط 🔻</button></li>
+                <li><button class="shape-btn" data-shape="box">متوازي المستطيلات 📦</button></li>
+            </ul>
+        </nav>
+
+        <!-- المنطقة الرئيسية -->
+        <main class="main-content">
+            <!-- عرض النموذج ثلاثي الأبعاد -->
+            <section class="viewer-section">
+                <div id="canvas-container" class="canvas-container"></div>
+                <div class="controls">
+                    <button id="rotate-btn" class="control-btn">🔄 تدوير</button>
+                    <button id="zoom-in-btn" class="control-btn">🔍+ تكبير</button>
+                    <button id="zoom-out-btn" class="control-btn">🔍- تصغير</button>
+                    <button id="reset-btn" class="control-btn">↺ إعادة تعيين</button>
+                </div>
+            </section>
+
+            <!-- لوحة المعلومات -->
+            <section class="info-panel">
+                <div class="info-header">
+                    <h2 id="shape-title">المكعب</h2>
+                </div>
+                
+                <!-- المدخلات -->
+                <div class="inputs-section">
+                    <h3>المدخلات</h3>
+                    <div class="input-group">
+                        <label for="dimension1">الطول (cm):</label>
+                        <input type="number" id="dimension1" value="4" min="1" max="20" step="0.1">
+                    </div>
+                    <div class="input-group" id="dimension2-group">
+                        <label for="dimension2">العرض (cm):</label>
+                        <input type="number" id="dimension2" value="4" min="1" max="20" step="0.1">
+                    </div>
+                    <div class="input-group" id="dimension3-group">
+                        <label for="dimension3">الارتفاع (cm):</label>
+                        <input type="number" id="dimension3" value="4" min="1" max="20" step="0.1">
+                    </div>
+                </div>
+
+                <!-- النتائج -->
+                <div class="results-section">
+                    <h3>النتائج</h3>
+                    <div class="result-item">
+                        <span class="result-label">الحجم (V):</span>
+                        <span class="result-value" id="volume">64 cm³</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">مساحة السطح (A):</span>
+                        <span class="result-value" id="surface-area">96 cm²</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">المحيط:</span>
+                        <span class="result-value" id="perimeter">-</span>
+                    </div>
+                </div>
+
+                <!-- الشرح التعليمي -->
+                <div class="explanation-section">
+                    <h3>الشرح التعليمي</h3>
+                    <p id="explanation" class="explanation-text">
+                        المكعب هو شكل ثلاثي الأبعاد له ستة وجوه مربعة متساوية.<br>
+                        <strong>الصيغة:</strong> V = a³ و A = 6a²
+                    </p>
+                </div>
+
+                <!-- الصيغ الرياضية -->
+                <div class="formula-section">
+                    <h3>الصيغ الرياضية</h3>
+                    <div id="formulas" class="formulas-box">
+                        <p><strong>الحجم:</strong> V = a × a × a = a³</p>
+                        <p><strong>مساحة السطح:</strong> A = 6 × a²</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/3d-viewer.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
